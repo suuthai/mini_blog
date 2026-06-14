@@ -89,8 +89,3 @@ production:
   primary:
     <<: *default
     url: <%= ENV["DATABASE_URL"] %>
-    migrations_paths:
-      - db/migrate
-      - db/cache_migrate
-      - db/queue_migrate
-      - db/cable_migrate
