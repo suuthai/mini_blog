@@ -2,10 +2,8 @@ require "net/http"
 require "json"
 
 class BrevoDelivery
-  attr_accessor :settings
-
-  def initialize(settings)
-    @settings = settings
+  def initialize(settings = {})
+    @api_key = settings[:api_key] || ENV["BREVO_API_KEY"]
   end
 
   def deliver!(mail)
@@ -14,7 +12,7 @@ class BrevoDelivery
     http.use_ssl = true
 
     request = Net::HTTP::Post.new(uri)
-    request["api-key"] = settings[:api_key]
+    request["api-key"] = @api_key
     request["Content-Type"] = "application/json"
     request["Accept"] = "application/json"
 
@@ -33,4 +31,5 @@ class BrevoDelivery
   end
 end
 
-ActionMailer::Base.add_delivery_method :brevo, BrevoDelivery
+ActionMailer::Base.delivery_methods =
+  ActionMailer::Base.delivery_methods.merge(brevo: BrevoDelivery).freeze
