@@ -10,6 +10,9 @@ application.register("hello", HelloController)
 import HomeController from "./home_controller"
 application.register("home", HomeController)
 
+import LocalTimeController from "./local_time_controller"
+application.register("local-time", LocalTimeController)
+
 import ScrollIntoViewController from "./scroll_into_view_controller"
 application.register("scroll-into-view", ScrollIntoViewController)
 
