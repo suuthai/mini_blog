@@ -33,3 +33,9 @@ end
 
 ActionMailer::Base.delivery_methods =
   ActionMailer::Base.delivery_methods.merge(brevo: BrevoDelivery).freeze
+
+ActionMailer::Base.instance_eval do
+  def brevo_settings
+    {}
+  end
+end
